@@ -1,0 +1,88 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  transition: opacity var(--d-fast) var(--ease-out-expo);
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.dotPos,
+.ringPos {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.8);
+  transition: transform var(--d-fast) var(--ease-out-expo), opacity var(--d-fast);
+}
+
+.ring {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  transition:
+    width var(--d-base) var(--ease-out-expo),
+    height var(--d-base) var(--ease-out-expo),
+    margin var(--d-base) var(--ease-out-expo),
+    background-color var(--d-base) var(--ease-out-expo),
+    border-color var(--d-base) var(--ease-out-expo),
+    opacity var(--d-fast);
+}
+
+.hover .ring {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-color: rgba(168, 85, 247, 0.7);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.hover .dot {
+  transform: scale(0.5);
+}
+
+.labelled .ring {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: var(--violet-deep);
+  border-color: var(--violet-deep);
+}
+
+.labelled .dot {
+  opacity: 0;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.down .ring {
+  transform: scale(0.85);
+}
+
+/* Over text fields: hide the custom cursor so the native caret is used */
+.text .dot,
+.text .ring {
+  opacity: 0;
+}

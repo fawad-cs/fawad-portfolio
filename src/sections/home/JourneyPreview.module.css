@@ -1,0 +1,128 @@
+.timeline {
+  position: relative;
+}
+
+.track {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 12px);
+}
+
+.lit {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--violet);
+  box-shadow: var(--glow-violet);
+  transform-origin: 0 50%;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 44px 0 0;
+}
+
+.chapter {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-graphite);
+}
+
+.node {
+  position: absolute;
+  top: -44px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: var(--glow-violet);
+}
+
+.when {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--lavender);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 110;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+
+.upcoming {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--line-strong);
+}
+
+.upcoming .node {
+  background: var(--bg-space);
+  border: 2px solid var(--violet);
+  box-shadow: none;
+}
+
+.upcoming .when {
+  color: var(--text-dim);
+}
+
+.upcoming .title {
+  color: var(--text-muted);
+}
+
+/* Phone: vertical track on the left */
+@media (max-width: 767px) {
+  .track {
+    top: 0;
+    bottom: 0;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: repeating-linear-gradient(180deg, var(--line-strong) 0 6px, transparent 6px 12px);
+  }
+
+  .lit {
+    width: 100% !important;
+    height: 66%;
+    transform-origin: 50% 0;
+  }
+
+  .list {
+    padding: 0 0 0 40px;
+  }
+
+  .node {
+    top: 24px;
+    left: -40px;
+  }
+}
+
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

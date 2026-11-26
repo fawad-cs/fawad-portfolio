@@ -1,0 +1,32 @@
+.page {
+  position: relative;
+}
+
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-menu) - 10);
+  display: grid;
+  place-items: center;
+  background: var(--bg-space);
+  pointer-events: none;
+}
+
+/* thin neon leading edge on the rising curtain */
+.edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon), transparent);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.7);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}

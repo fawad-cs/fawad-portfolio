@@ -1,0 +1,197 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-void);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Purple ambient light + a fine, still star field (no canvas, no cost) */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(640px 420px at 82% 70%, rgba(124, 58, 237, 0.22), transparent 70%),
+    radial-gradient(420px 300px at 100% 0%, rgba(168, 85, 247, 0.12), transparent 70%),
+    radial-gradient(1px 1px at 12% 18%, rgba(244, 242, 250, 0.7), transparent 50%),
+    radial-gradient(1px 1px at 33% 72%, rgba(244, 242, 250, 0.5), transparent 50%),
+    radial-gradient(1px 1px at 58% 28%, rgba(196, 181, 253, 0.7), transparent 50%),
+    radial-gradient(1px 1px at 74% 46%, rgba(244, 242, 250, 0.45), transparent 50%),
+    radial-gradient(1.4px 1.4px at 88% 84%, rgba(244, 242, 250, 0.6), transparent 50%),
+    radial-gradient(1px 1px at 46% 92%, rgba(244, 242, 250, 0.4), transparent 50%),
+    radial-gradient(1px 1px at 22% 50%, rgba(196, 181, 253, 0.5), transparent 50%);
+}
+
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  max-width: var(--container);
+  width: 100%;
+  margin-inline: auto;
+  padding: 24px var(--gutter) 0;
+  min-height: 92px;
+}
+
+.top > p {
+  display: none;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  transition: border-color var(--d-fast) var(--ease-out-expo), transform var(--d-base) var(--ease-out-expo);
+}
+
+.close:hover {
+  border-color: var(--violet);
+  transform: rotate(90deg);
+}
+
+.close:focus-visible {
+  border-radius: 50%;
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  display: grid;
+  gap: var(--space-12);
+  align-content: center;
+  max-width: var(--container);
+  width: 100%;
+  margin-inline: auto;
+  padding: var(--space-8) var(--gutter) var(--space-12);
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row + .row {
+  margin-top: 2px;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em;
+}
+
+.inner {
+  display: block;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+}
+
+.log {
+  min-width: 2.4em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-dim);
+  transform: translateY(-0.4em);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 118;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6.4vh + 1.4vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  transition:
+    color var(--d-fast) var(--ease-out-expo),
+    transform var(--d-base) var(--ease-out-expo);
+}
+
+/* Hover: the word becomes the italic serif accent and drifts right */
+.link:hover .name,
+.link:focus-visible .name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: -0.01em;
+  color: var(--lavender);
+  transform: translateX(12px);
+}
+
+/* Dim the other links while one is hovered (pointer devices) */
+@media (hover: hover) {
+  .links:hover .link:not(:hover) .name {
+    color: var(--text-dim);
+  }
+}
+
+.active .log {
+  color: var(--neon);
+}
+
+.here {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: var(--glow-violet);
+  align-self: center;
+}
+
+.aside {
+  display: grid;
+  gap: var(--space-8);
+  align-content: start;
+  justify-items: start;
+}
+
+.email {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  color: var(--text);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color var(--d-fast) var(--ease-out-expo), border-color var(--d-fast) var(--ease-out-expo);
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  color: var(--lavender);
+  border-color: var(--lavender);
+}
+
+@media (min-width: 1024px) {
+  .top > p {
+    display: block;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    align-items: center;
+  }
+
+  .aside {
+    padding-left: var(--space-12);
+    border-left: 1px solid var(--line);
+  }
+}

@@ -1,0 +1,29 @@
+.layout {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.formCard {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-graphite);
+}
+
+.formTitle {
+  margin-bottom: var(--space-8);
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 112;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+}

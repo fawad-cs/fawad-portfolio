@@ -1,0 +1,4 @@
+.list {
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6rem);
+}

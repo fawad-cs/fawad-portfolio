@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05040a" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Default SEO. Each page overrides title/description/canonical at runtime (src/components/seo/Seo.jsx).
+         Social-preview bots do not run JavaScript, so link previews use the tags below.
+         __SITE_URL__ is replaced at build time with VITE_SITE_URL from .env (see vite.config.js). -->
+    <title>FAWAD — Aspiring Full Stack & Creative Web Developer</title>
+    <meta name="description" content="Portfolio of Fawad, an aspiring Full Stack Developer and Creative Web Developer building modern, interactive web experiences with React, JavaScript and Webflow." />
+    <meta name="author" content="Fawad" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FAWAD" />
+    <meta property="og:title" content="FAWAD — Aspiring Full Stack & Creative Web Developer" />
+    <meta property="og:description" content="Building the web, one experiment at a time. Projects, journey and contact." />
+    <meta property="og:image" content="__SITE_URL__/og/og-default.jpg" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <noscript>
+      <p style="font-family:system-ui;color:#f4f2fa;background:#05040a;padding:2rem">
+        FAWAD's portfolio needs JavaScript enabled. You can reach Fawad at fawadk.shalmani@gmail.com.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

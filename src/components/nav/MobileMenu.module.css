@@ -1,0 +1,110 @@
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-void);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(360px 260px at 100% 100%, rgba(124, 58, 237, 0.28), transparent 70%),
+    radial-gradient(1px 1px at 18% 22%, rgba(244, 242, 250, 0.6), transparent 50%),
+    radial-gradient(1px 1px at 72% 38%, rgba(196, 181, 253, 0.6), transparent 50%),
+    radial-gradient(1px 1px at 40% 64%, rgba(244, 242, 250, 0.4), transparent 50%);
+}
+
+.head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  padding: 12px var(--gutter) 0 calc(var(--gutter) + 4px);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.close:focus-visible {
+  border-radius: 50%;
+}
+
+.nav {
+  position: relative;
+  flex: 1;
+  padding: var(--space-4) var(--gutter);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding-block: 6px;
+  color: var(--text);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 112;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 8vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.log {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--text-dim);
+}
+
+.active .log {
+  color: var(--neon);
+}
+
+.link:active .name {
+  color: var(--lavender);
+}
+
+.foot {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--gutter) var(--space-6);
+}
+
+.footRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}

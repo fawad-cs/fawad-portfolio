@@ -1,0 +1,110 @@
+.cta {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: var(--bg-void);
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+}
+
+.title {
+  max-width: 14em;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 118;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6.5vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  max-width: 30em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* Orbit rings */
+.orbits {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.orbits span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(139, 92, 246, 0.16);
+  transform: translate(-50%, -50%) rotateX(68deg);
+}
+
+.orbits span:nth-child(1) {
+  width: 520px;
+  height: 520px;
+}
+
+.orbits span:nth-child(2) {
+  width: 820px;
+  height: 820px;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.orbits span:nth-child(3) {
+  width: 1160px;
+  height: 1160px;
+  border-color: rgba(139, 92, 246, 0.08);
+}
+
+/* a satellite travelling on the first ring */
+.orbits i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: var(--glow-violet);
+  offset-path: ellipse(260px 96px at 0 0);
+  animation: orbit 18s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 760px;
+  height: 420px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(124, 58, 237, 0.18), transparent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbits i {
+    animation: none;
+  }
+}

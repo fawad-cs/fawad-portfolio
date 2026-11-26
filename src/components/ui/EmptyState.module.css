@@ -1,0 +1,41 @@
+.empty {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-8);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(300px 160px at 100% 0%, rgba(139, 92, 246, 0.08), transparent 70%),
+    transparent;
+}
+
+.compact {
+  padding: var(--space-8) var(--space-6);
+}
+
+.star {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--violet);
+  box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.08);
+  margin-bottom: var(--space-2);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 105;
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.text {
+  max-width: 36em;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}

@@ -1,0 +1,38 @@
+.hero {
+  min-height: 100svh;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.links {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-12);
+}
+
+.links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid transparent;
+  transition: color var(--d-fast) var(--ease-out-expo), border-color var(--d-fast) var(--ease-out-expo);
+}
+
+.links a:hover {
+  color: var(--text);
+  border-color: var(--lavender);
+}

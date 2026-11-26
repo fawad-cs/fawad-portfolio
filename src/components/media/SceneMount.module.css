@@ -1,0 +1,28 @@
+.mount {
+  position: absolute;
+  inset: 0;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.mount canvas {
+  display: block;
+}
+
+/* CSS posters — visible while a scene loads, and as the no-WebGL fallback */
+.violet {
+  background: radial-gradient(520px 400px at 74% 48%, rgba(124, 58, 237, 0.24), transparent 70%);
+}
+
+.deep {
+  background:
+    radial-gradient(700px 500px at 50% 50%, rgba(124, 58, 237, 0.16), transparent 70%),
+    radial-gradient(1px 1px at 20% 30%, rgba(244, 242, 250, 0.5), transparent 50%),
+    radial-gradient(1px 1px at 70% 60%, rgba(196, 181, 253, 0.5), transparent 50%);
+}
+
+.none {
+  background: none;
+}

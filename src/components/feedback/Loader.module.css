@@ -1,0 +1,120 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  padding: max(28px, env(safe-area-inset-top)) var(--gutter) max(28px, env(safe-area-inset-bottom));
+  background: var(--bg-void);
+  overflow: hidden;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 380px at 50% 46%, rgba(124, 58, 237, 0.22), transparent 70%),
+    radial-gradient(1px 1px at 14% 20%, rgba(244, 242, 250, 0.6), transparent 50%),
+    radial-gradient(1px 1px at 82% 28%, rgba(196, 181, 253, 0.6), transparent 50%),
+    radial-gradient(1px 1px at 66% 78%, rgba(244, 242, 250, 0.5), transparent 50%),
+    radial-gradient(1px 1px at 28% 70%, rgba(244, 242, 250, 0.4), transparent 50%);
+}
+
+.top {
+  position: relative;
+}
+
+.violet {
+  color: var(--violet);
+}
+
+.center {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--space-6);
+  color: var(--text);
+}
+
+.mono {
+  filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.35));
+}
+
+.checks {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.checks li::before {
+  content: '○ ';
+}
+
+.checks li.ok {
+  color: var(--text-muted);
+}
+
+.checks li.ok::before {
+  content: '● ';
+  color: var(--neon);
+}
+
+.bottom {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--space-6);
+}
+
+.track {
+  height: 2px;
+  margin-bottom: 0.9em;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet-deep), var(--neon));
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.7);
+  transform-origin: 0 50%;
+}
+
+.count {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.count span {
+  font-size: 0.35em;
+  color: var(--neon);
+  margin-left: 0.05em;
+}
+
+.edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon), transparent);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.7);
+}

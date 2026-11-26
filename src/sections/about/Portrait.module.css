@@ -1,0 +1,97 @@
+.grid {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.figure {
+  margin: 0;
+  max-width: 520px;
+}
+
+.frame {
+  position: relative;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-graphite);
+}
+
+.mark {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  color: var(--text-muted);
+}
+
+.corner {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-dim);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.side {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.quote {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  line-height: 1.12;
+  color: var(--text);
+}
+
+.qmark {
+  display: block;
+  font-size: 2.2em;
+  line-height: 0.6;
+  color: var(--neon);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.fact {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.fact dd {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-16);
+  }
+}

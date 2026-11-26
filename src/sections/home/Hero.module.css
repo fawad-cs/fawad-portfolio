@@ -1,0 +1,214 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg-void);
+}
+
+/* CSS backdrop = loading poster and no-WebGL fallback */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(560px 420px at 76% 46%, rgba(124, 58, 237, 0.26), transparent 70%),
+    radial-gradient(380px 280px at 94% 14%, rgba(168, 85, 247, 0.14), transparent 70%),
+    radial-gradient(760px 320px at 8% 112%, rgba(139, 92, 246, 0.1), transparent 70%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.canvas canvas {
+  display: block;
+}
+
+/* Readability shade: darkens behind the text column only */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 4, 10, 0.78) 0%, rgba(5, 4, 10, 0.35) 46%, transparent 68%),
+    linear-gradient(0deg, rgba(5, 4, 10, 0.85) 0%, transparent 28%);
+}
+
+.content {
+  align-self: center;
+  padding-top: calc(var(--nav-height) + 56px);
+  padding-bottom: var(--space-8);
+}
+
+.status {
+  margin-top: var(--space-4);
+}
+
+.title {
+  margin: var(--space-4) 0 var(--space-2);
+  line-height: 0.86;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  font-size: clamp(4.5rem, 12.5vw, 12.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  margin-left: -0.04em;
+  white-space: nowrap;
+}
+
+.headline {
+  max-width: 15em;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 110;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.roles {
+  margin-top: var(--space-6);
+}
+
+.intro {
+  max-width: 34em;
+  margin-top: var(--space-4);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--text-muted);
+}
+
+.scroll:hover {
+  color: var(--text);
+}
+
+.scrollLine {
+  position: relative;
+  width: 44px;
+  height: 1px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.scrollLine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--neon);
+  transform: translateX(-100%);
+  animation: travel 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes travel {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .shade {
+    background:
+      linear-gradient(90deg, rgba(5, 4, 10, 0.8) 0%, rgba(5, 4, 10, 0.4) 60%, transparent 90%),
+      linear-gradient(0deg, rgba(5, 4, 10, 0.9) 0%, transparent 35%);
+  }
+
+  .footMid {
+    display: none;
+  }
+}
+
+/* Portrait tablet: stacked like the phone layout (astronaut above, text below) */
+@media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
+  .content {
+    align-self: end;
+    padding-top: 44svh;
+  }
+
+  .shade {
+    background: linear-gradient(0deg, rgba(5, 4, 10, 0.97) 0%, rgba(5, 4, 10, 0.82) 50%, rgba(5, 4, 10, 0) 64%);
+  }
+}
+
+/* Phone: astronaut floats above the name; text sits low; CTAs stack */
+@media (max-width: 639px) {
+  .content {
+    align-self: end;
+    padding-top: 47svh;
+    padding-bottom: var(--space-4);
+  }
+
+  .shade {
+    background: linear-gradient(0deg, rgba(5, 4, 10, 0.97) 0%, rgba(5, 4, 10, 0.85) 48%, rgba(5, 4, 10, 0) 62%);
+  }
+
+  .name {
+    font-size: min(19.5vw, 6rem);
+  }
+
+  .intro {
+    font-size: 1rem;
+  }
+
+  .ctas {
+    flex-direction: column;
+  }
+
+  .ctas > * {
+    width: 100%;
+  }
+
+  .footEnd {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollLine::after {
+    animation: none;
+    transform: none;
+  }
+}

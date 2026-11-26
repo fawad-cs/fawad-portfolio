@@ -1,0 +1,115 @@
+/* Global entry stylesheet — imported once in src/main.jsx. Order matters. */
+@import './fonts.css';
+@import './tokens.css';
+@import './reset.css';
+@import './typography.css';
+@import './utilities.css';
+
+html {
+  background: var(--bg-void);
+  color-scheme: dark;
+  scroll-behavior: auto; /* Lenis handles smooth scrolling */
+}
+
+body {
+  background: var(--bg-void);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  font-weight: 400;
+  overflow-x: clip; /* prevents horizontal overflow without breaking position: sticky */
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.4);
+  color: var(--text);
+}
+
+/* Keyboard focus — visible on every interactive element */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+/* Links in running text */
+.prose a,
+a.text-link {
+  color: var(--text);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color var(--d-fast) var(--ease-out-expo), border-color var(--d-fast) var(--ease-out-expo);
+}
+
+.prose a:hover,
+a.text-link:hover {
+  color: var(--lavender);
+  border-color: var(--lavender);
+}
+
+/* Lenis (smooth scroll) required styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Custom cursor active (desktop pointer only — see CustomCursor.jsx) */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.has-custom-cursor input,
+.has-custom-cursor textarea,
+.has-custom-cursor [contenteditable='true'] {
+  cursor: text !important;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--violet-deep);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  transform: translateY(-200%);
+  transition: transform var(--d-fast) var(--ease-out-expo);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Reduced motion: remove non-essential movement everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

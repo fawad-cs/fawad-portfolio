@@ -1,0 +1,154 @@
+/* Shared styles for the playground experiments */
+
+.crosshair {
+  cursor: crosshair;
+}
+
+.readout {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+/* HUD numbers on a stage */
+.hud {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  right: 64px;
+  display: flex;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+.hud b {
+  font-weight: 500;
+  color: var(--lavender);
+}
+
+/* Variable Type */
+.typeStage {
+  display: grid;
+  place-items: center;
+  padding: var(--space-16) var(--space-6);
+  cursor: default;
+}
+
+.typeText {
+  max-width: 100%;
+  font-family: var(--font-display);
+  line-height: 0.95;
+  text-align: center;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  transition: color var(--d-fast) var(--ease-out-expo);
+}
+
+.typeSerif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--lavender);
+}
+
+.textInput {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-charcoal);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.textInput:focus,
+.textInput:focus-visible {
+  outline: none;
+  border-color: var(--violet);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+.fieldLabel {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.code {
+  position: relative;
+  margin: 0;
+  padding: var(--space-4);
+  padding-right: 72px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-space);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.copy:hover {
+  color: var(--text);
+}
+
+/* Warp drive */
+.warpStage {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(196, 181, 253, 0.28), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out-expo);
+}
+
+.flashOn {
+  opacity: 1;
+}
+
+.speedo {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  font-size: clamp(3rem, 9vw, 7rem);
+  letter-spacing: -0.04em;
+  color: rgba(244, 242, 250, 0.08);
+  pointer-events: none;
+  white-space: nowrap;
+}

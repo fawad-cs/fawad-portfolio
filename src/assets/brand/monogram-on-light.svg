@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="FAWAD monogram">
+  <defs><mask id="ml" maskUnits="userSpaceOnUse"><rect width="64" height="64" fill="#fff"/><path d="M5 51C20 45 47 38 58 11" fill="none" stroke="#000" stroke-width="7"/></mask></defs>
+  <path d="M16 55V11h30v8H24v9.5h17v8H24V55z" fill="#0a0912" mask="url(#ml)"/>
+  <path d="M5 51C20 45 47 38 58 11" fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="58" cy="11" r="4" fill="#7c3aed"/>
+</svg>

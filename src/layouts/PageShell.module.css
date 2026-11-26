@@ -1,0 +1,18 @@
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+}
+
+.main {
+  position: relative;
+  z-index: var(--z-content);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.main:focus {
+  outline: none;
+  box-shadow: none;
+}

@@ -1,0 +1,16 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-charcoal);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.upcoming {
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+  color: var(--text-dim);
+}

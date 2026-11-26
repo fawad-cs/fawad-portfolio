@@ -1,0 +1,199 @@
+.poster {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  container-type: inline-size;
+  background:
+    radial-gradient(70% 70% at 60% 45%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    var(--bg-space);
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Magnetic field */
+.dot {
+  fill: rgba(196, 181, 253, 0.4);
+}
+
+.hot {
+  fill: var(--neon);
+}
+
+.cursor {
+  fill: var(--text);
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+.ripple {
+  fill: none;
+  stroke: rgba(168, 85, 247, 0.5);
+  transform-origin: 250px 120px;
+  transform: scale(0.6);
+  opacity: 0;
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Orb */
+.orb {
+  transform-origin: 200px 125px;
+  transition: transform 1s var(--ease-out-expo);
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55));
+}
+
+.wire {
+  fill: none;
+  stroke: rgba(139, 92, 246, 0.35);
+  stroke-width: 1;
+}
+
+.ring {
+  fill: none;
+  stroke: rgba(196, 181, 253, 0.55);
+  stroke-width: 1;
+}
+
+.spinSlow {
+  transform-origin: 200px 125px;
+  animation: spin 40s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Type */
+.type {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--space-3);
+}
+
+.typeA {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 9cqi, 7rem);
+  line-height: 1;
+  color: var(--text);
+  font-variation-settings: 'wght' 200, 'wdth' 70;
+  transition: font-variation-settings 1.2s var(--ease-out-expo), color 0.6s var(--ease-out-expo);
+}
+
+.axes {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.brackets {
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 8cqi, 5rem);
+  color: var(--lavender);
+}
+
+/* Warp */
+.warp {
+  transition: transform 1.2s var(--ease-out-expo);
+  transform-origin: 50% 50%;
+}
+
+.streak {
+  stroke: var(--lavender);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.core {
+  fill: var(--text);
+  filter: drop-shadow(0 0 10px var(--neon));
+}
+
+/* Orbit */
+.orbitPath {
+  fill: none;
+  stroke: rgba(139, 92, 246, 0.3);
+  stroke-dasharray: 3 5;
+}
+
+.planet {
+  fill: var(--lavender);
+  filter: drop-shadow(0 0 6px var(--neon));
+}
+
+.planetAlt {
+  fill: var(--neon);
+  filter: drop-shadow(0 0 6px var(--neon));
+}
+
+.spin {
+  transform-origin: 200px 125px;
+  transform: scaleY(0.49);
+  animation: spinFlat 14s linear infinite;
+  animation-play-state: paused;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinFlat {
+  from {
+    transform: scaleY(0.49) rotate(0deg);
+  }
+  to {
+    transform: scaleY(0.49) rotate(360deg);
+  }
+}
+
+/* Hover: parent card hover (any ancestor with :hover) */
+:global(.poster-host:hover) .spin,
+:global(.poster-host:hover) .spinSlow {
+  animation-play-state: running;
+}
+
+:global(.poster-host:hover) .orb {
+  transform: scale(1.08);
+}
+
+:global(.poster-host:hover) .typeA {
+  font-variation-settings: 'wght' 900, 'wdth' 125;
+  color: var(--lavender);
+}
+
+:global(.poster-host:hover) .warp {
+  transform: scale(1.18);
+}
+
+:global(.poster-host:hover) .ripple {
+  animation: ripple 1.4s var(--ease-out-expo) infinite;
+}
+
+:global(.poster-host:hover) .cursor {
+  transform: translate(-12px, 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .spinSlow,
+  .ripple {
+    animation: none !important;
+  }
+}

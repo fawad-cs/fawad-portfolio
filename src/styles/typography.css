@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Type styles — named exactly as in the design system.
+   Display (Archivo) is never used below 32px; the italic serif never below 28px;
+   mono never for sentences.
+   ========================================================================== */
+
+.display-mega {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' var(--wdth-mega);
+  font-weight: 900;
+  font-size: var(--fs-mega);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+.display-h1 {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' var(--wdth-h1);
+  font-weight: 800;
+  font-size: var(--fs-h1);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.display-h2 {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' var(--wdth-h2);
+  font-weight: 700;
+  font-size: var(--fs-h2);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.display-h3 {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' var(--wdth-h3);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* One or two words inside a display headline. Inherits the headline's size. */
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: -0.01em;
+  font-size: 1.08em;
+  color: var(--lavender);
+}
+
+.serif-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.body-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  max-width: 34em;
+}
+
+.body {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  max-width: var(--measure);
+}
+
+.body-small {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-tag);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-lavender { color: var(--lavender); }
+
+@media (max-width: 639px) {
+  .body { font-size: 1rem; }
+}
+
+/* SplitText line masks: a little room so descenders and italic overhangs are not clipped */
+.split-line-mask {
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  padding-inline-end: 0.08em;
+  margin-inline-end: -0.08em;
+}

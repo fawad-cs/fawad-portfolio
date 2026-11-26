@@ -1,0 +1,91 @@
+.card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 0%;
+  perspective: 900px;
+  height: 100%;
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(240px circle at var(--mx) var(--my), rgba(139, 92, 246, 0.14), transparent 60%),
+    var(--surface-graphite);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.6s var(--ease-out-expo),
+    border-color var(--d-base) var(--ease-out-expo);
+}
+
+.card:hover .inner {
+  border-color: var(--line-strong);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.state {
+  color: var(--lavender);
+}
+
+.next {
+  color: var(--text-dim);
+}
+
+.glyph {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--lavender);
+  transform: translateZ(30px);
+  transition: color var(--d-fast) var(--ease-out-expo);
+}
+
+.card:hover .glyph {
+  color: var(--neon);
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.5));
+}
+
+.name {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 112;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transform: translateZ(20px);
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+
+.upcoming .inner {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--line-strong);
+}
+
+.upcoming .glyph {
+  color: var(--text-dim);
+}
+
+.upcoming .name {
+  color: var(--text-muted);
+}

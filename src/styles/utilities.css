@@ -1,0 +1,46 @@
+/* Small, reusable layout helpers. Component-specific styles live in *.module.css. */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+}
+
+.section--alt {
+  background: var(--bg-space);
+}
+
+.stack > * + * {
+  margin-top: var(--stack-gap, var(--space-4));
+}
+
+/* Visible to screen readers only */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hairline divider */
+.rule {
+  height: 1px;
+  border: 0;
+  background: var(--line);
+}
+
+/* Used by reveal animations: hide only when JS + motion are available */
+.js-motion [data-reveal] {
+  opacity: 0;
+}

@@ -1,0 +1,32 @@
+.wrap {
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  gap: var(--space-6);
+  padding: var(--gutter);
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.button {
+  padding: 15px 26px;
+  border-radius: var(--radius-pill);
+  background: var(--violet-deep);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--fs-ui);
+}
+
+.link {
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  font-weight: 600;
+  font-size: var(--fs-ui);
+}

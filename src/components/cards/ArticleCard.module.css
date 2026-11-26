@@ -1,0 +1,108 @@
+.card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  height: 100%;
+  padding: 10px 10px var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-graphite);
+  transition: border-color var(--d-base) var(--ease-out-expo), transform var(--d-base) var(--ease-out-expo);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3) 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.type {
+  color: var(--lavender);
+}
+
+.draft {
+  color: var(--bg-void);
+  background: var(--lavender);
+  padding: 0 6px;
+  border-radius: 4px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 108;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.stretch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.stretch:focus-visible {
+  box-shadow: none;
+}
+
+.stretch:focus-visible::after {
+  box-shadow: var(--focus-ring);
+}
+
+.excerpt {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.65;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+@media (min-width: 900px) {
+  .featured {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: var(--space-8);
+    padding: 10px;
+  }
+
+  .featured .body {
+    padding: var(--space-6) var(--space-6) var(--space-6) 0;
+  }
+
+  .featured .title {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-variation-settings: 'wdth' 115;
+    font-weight: 800;
+  }
+
+  .featured .excerpt {
+    font-size: var(--fs-body);
+  }
+}

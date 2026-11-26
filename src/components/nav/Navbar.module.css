@@ -1,0 +1,127 @@
+.wrap {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+.bar {
+  pointer-events: auto;
+  max-width: var(--container);
+  margin-inline: auto;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0 8px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  transition:
+    border-color var(--d-base) var(--ease-out-expo),
+    background-color var(--d-base) var(--ease-out-expo);
+}
+
+.scrolled {
+  border-color: var(--line-strong);
+  background: rgba(13, 11, 20, 0.78);
+}
+
+.logo {
+  flex-shrink: 0;
+}
+
+/* Page links — desktop only */
+.links {
+  display: none;
+}
+
+.links ul {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 32px);
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--d-fast) var(--ease-out-expo);
+}
+
+.link:hover,
+.active {
+  color: var(--text);
+}
+
+.dot {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: var(--glow-violet);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cta {
+  display: none !important;
+  min-height: 44px;
+  padding-inline: 18px;
+  font-size: var(--fs-small);
+}
+
+.sound {
+  display: none !important;
+}
+
+/* Mobile: logo + menu only, a little tighter */
+@media (max-width: 639px) {
+  .wrap {
+    top: 12px;
+  }
+
+  .bar {
+    height: 56px;
+    padding: 0 6px 0 16px;
+  }
+}
+
+@media (min-width: 640px) {
+  .cta,
+  .sound {
+    display: inline-flex !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .links {
+    display: block;
+  }
+}
+
+/* Short desktop widths: hide sound in the bar (still in the menu) to fit links */
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .sound {
+    display: none !important;
+  }
+}

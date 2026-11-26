@@ -1,0 +1,8 @@
+/* Darkens the fixed warp tunnel slightly so text stays readable everywhere */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 30%, rgba(5, 4, 10, 0.65) 100%);
+}
